@@ -54,3 +54,51 @@ principal que inicia la aplicación Spring Boot.
 ### Primer commit de VetTurno
 
 [Ver primer commit en GitHub](86391f2db3e8b3542c4c7b8c027fd972baf398bc)
+
+## Evidencias - Parte 2
+
+### Tabla Propietarios en MySQL
+
+![](docs/evidencias/tabla_propietarios.png)
+
+### Relación Mascota y Propietario
+
+![](docs/evidencias/relacion_mascota_propietario.png)
+
+### Tabla Veterinarios en MySQL
+
+![](docs/evidencias/tabla_veterinarios.png)
+
+### Tabla Citas y relaciones en MySQL
+
+![](docs/evidencias/tabla_citas.png)
+
+### Verificación de repositorios JPA
+
+![](docs/evidencias/repositorios_jpa.png)
+
+### Verificación de claves foráneas de Cita
+
+**Relación con Veterinario**
+
+![](docs/evidencias/fk_cita_veterinario.png)
+
+**Relación con Mascota**
+
+![](docs/evidencias/fk_cita_mascota.png)
+
+### Diagrama relacional de VetTurno
+
+![](docs/evidencias/diagrama_relacional.png)
+
+## Explicación técnica - Parte 2
+
+**JPA:** es la especificación de Java que define cómo relacionar las clases con las tablas de una base de datos.
+
+**Hibernate:** es la herramienta que implementa JPA y se encarga de realizar las operaciones de persistencia en MySQL.
+
+**JpaRepository:** es una interfaz de Spring Data JPA que proporciona métodos para guardar, consultar y eliminar registros sin escribir manualmente las consultas SQL.
+
+### Verificación de restricciones NOT NULL
+
+![](docs/evidencias/restricciones_not_null.png)

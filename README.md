@@ -102,3 +102,61 @@ principal que inicia la aplicación Spring Boot.
 ### Verificación de restricciones NOT NULL
 
 ![](docs/evidencias/restricciones_not_null.png)
+
+### Prueba de persistencia de propietarios
+
+Se realizó una petición POST a `/api/propietarios`,
+obteniendo HTTP 201 Created. Se verificó el registro
+generado en la tabla `propietarios` de MySQL.
+
+![](docs/evidencias/post_propietario_mysql.png)
+
+### Prueba GET de propietarios
+
+Se realizó una petición GET a /api/propietarios
+desde Postman, obteniendo HTTP 200 OK y los datos
+del propietario registrado previamente.
+
+![Prueba GET de propietarios](docs/evidencias/get_propietarios_postman.png)
+
+### Pruebas de API REST - Mascotas
+
+Se verificó el registro de mascotas mediante POST,
+obteniendo HTTP 201 Created y asociando la mascota
+con un propietario existente.
+
+La persistencia se confirmó consultando la tabla
+`mascotas` en MySQL.
+
+También se comprobó el endpoint GET /api/mascotas,
+obteniendo HTTP 200 OK.
+
+![](docs/evidencias/post_mascota_postman.png)
+
+![](docs/evidencias/mascota_mysql.png)
+
+![](docs/evidencias/get_mascotas_postman.png)
+
+### Pruebas de API REST - Veterinarios
+
+Se verificó el registro de veterinarios mediante
+POST, obteniendo HTTP 201 Created.
+
+Se confirmó la persistencia en MySQL y se probó
+GET /api/veterinarios, obteniendo HTTP 200 OK.
+
+![](docs/evidencias/post_veterinario_postman.png)
+
+![](docs/evidencias/veterinario_mysql.png)
+
+![](docs/evidencias/get_veterinarios_postman.png)
+
+### Persistencia después del reinicio
+
+Se reinició VetTurno y se consultó nuevamente
+GET /api/mascotas, obteniendo HTTP 200 OK.
+
+La mascota Luna conservó su identificador y
+su relación con el propietario.
+
+![](docs/evidencias/persistencia_despues_reinicio.png)

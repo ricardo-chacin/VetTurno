@@ -32,3 +32,25 @@ El proyecto está organizado en paquetes según sus responsabilidades: `model`, 
 ## Estado del proyecto
 
 En desarrollo. Se ha creado la estructura inicial y se ha comprobado el arranque de Spring Boot con conexión a MySQL.
+
+
+## Evidencias - Parte 1
+
+### Servidor y conexión a MySQL
+![Servidor y conexión a MySQL](docs/evidencias/servidor.png)
+
+### Arquitectura del proyecto
+![Arquitectura](docs/evidencias/arquitectura.png)
+
+## Explicación técnica - Parte 1
+
+El archivo `pom.xml` administra las dependencias,
+la versión de Java y la construcción del proyecto
+mediante Maven.
+
+La clase `VetTurnoApplication.java` contiene el método
+principal que inicia la aplicación Spring Boot.
+
+### Primer commit de VetTurno
+
+[Ver primer commit en GitHub](86391f2db3e8b3542c4c7b8c027fd972baf398bc)

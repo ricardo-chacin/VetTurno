@@ -18,7 +18,8 @@ public class SecurityConfig {
                         .ignoringRequestMatchers(
                                 "/api/propietarios",
                                 "/api/mascotas",
-                                "/api/veterinarios"
+                                "/api/veterinarios",
+                                "/api/citas"
                         )
                 )
                 .authorizeHttpRequests(auth -> auth

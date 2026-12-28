@@ -160,3 +160,25 @@ La mascota Luna conservó su identificador y
 su relación con el propietario.
 
 ![](docs/evidencias/persistencia_despues_reinicio.png)
+
+### Parte 4 - Agenda de citas sin cruces
+
+Se comprobó la creación de una cita futura mediante
+POST /api/citas, obteniendo HTTP 201 Created.
+
+![](docs/evidencias/post_cita_201.png)
+
+Se verificó el rechazo de fechas pasadas (400)
+y horarios duplicados para el mismo veterinario (409).
+
+![](docs/evidencias/cita_fecha_pasada_400.png)
+
+![](docs/evidencias/cita_horario_duplicado_409.png)
+
+La consulta GET /api/citas/veterinario/1 permitió
+consultar la agenda y comprobar la persistencia
+después de reiniciar la aplicación.
+
+![](docs/evidencias/get_citas_veterinario.png)
+
+![](docs/evidencias/persistencia_cita_reinicio.png)

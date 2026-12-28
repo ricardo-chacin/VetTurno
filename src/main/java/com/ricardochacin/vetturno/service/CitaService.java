@@ -74,7 +74,7 @@ public class CitaService {
         if (citaRepository.existsByVeterinario_IdAndFechaHora(
                 veterinario.getId(), fechaHora)) {
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "El veterinario ya tiene una cita en esa fecha y hora");
+                    HttpStatus.BAD_REQUEST, "El veterinario ya tiene una cita en esa fecha y hora");
         }
 
         Cita cita = new Cita();

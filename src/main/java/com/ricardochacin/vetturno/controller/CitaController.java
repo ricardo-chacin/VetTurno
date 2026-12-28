@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -25,7 +26,9 @@ public class CitaController {
     }
 
     @PostMapping
-    public ResponseEntity<CitaDTO> crearCita(@RequestBody CitaRequest request) {
+    public ResponseEntity<CitaDTO> crearCita(
+            @Valid @RequestBody CitaRequest request) {
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(citaService.crearCita(request));
     }

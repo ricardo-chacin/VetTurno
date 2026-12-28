@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.HttpStatus;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/propietarios")
@@ -24,7 +25,7 @@ public class PropietarioController {
 
     @PostMapping
     public ResponseEntity<PropietarioDTO> crearPropietario(
-            @RequestBody PropietarioRequest request) {
+            @Valid @RequestBody PropietarioRequest request) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(propietarioService.crearPropietario(request));

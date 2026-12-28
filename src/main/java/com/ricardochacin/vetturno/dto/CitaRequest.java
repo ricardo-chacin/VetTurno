@@ -1,12 +1,22 @@
 package com.ricardochacin.vetturno.dto;
 
 import java.time.LocalDateTime;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class CitaRequest {
 
+    @Future(message = "La fecha y hora deben ser futuras")
     private LocalDateTime fechaHora;
+    @NotBlank(message = "El motivo es obligatorio")
     private String motivo;
+    @NotNull(message = "El ID de la mascota es obligatorio")
+    @Positive(message = "El ID de la mascota debe ser un número positivo")
     private Long mascotaId;
+    @NotNull(message = "El ID del veterinario es obligatorio")
+    @Positive(message = "El ID del veterinario debe ser un número positivo")
     private Long veterinarioId;
 
     public LocalDateTime getFechaHora() {

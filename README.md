@@ -217,3 +217,39 @@ BCrypt y que el login devuelve un JWT.
 También se verificó que USER recibe HTTP 403 al
 intentar registrar veterinarios, mientras que ADMIN
 puede completar la operación con HTTP 201.
+
+## Parte 6 — Validación de datos y manejo global de errores
+
+En esta etapa se incorporaron validaciones mediante Jakarta Bean Validation y `@Valid` para evitar el procesamiento de solicitudes con información incorrecta. También se implementaron `ApiError` y `GlobalExceptionHandler` para ofrecer respuestas HTTP claras, uniformes y sin exponer información interna del sistema.
+
+### Evidencias
+
+**1. Validación de múltiples campos — HTTP 400**
+
+Se enviaron datos inválidos al endpoint de propietarios. VetTurno respondió con tres mensajes de validación correspondientes al nombre, teléfono y correo electrónico.
+
+![](docs/evidencias/parte6_validacion_400.png)
+
+**2. Rechazo de horario duplicado — HTTP 400**
+
+Se intentó registrar una cita en un horario previamente ocupado por el mismo veterinario. El sistema rechazó la solicitud y devolvió un mensaje explicativo mediante el formato `ApiError`.
+
+![](docs/evidencias/parte6_horario_400.png)
+
+**3. Verificación de relación inexistente en MySQL**
+
+Se intentó registrar una mascota asociada al propietario con ID `999999`. La API respondió con HTTP 404 y posteriormente se comprobó en MySQL que no existían mascotas asociadas a ese identificador.
+
+![](docs/evidencias/parte6_relacion_inexistente_mysql.png)
+
+### Separación entre manejo de errores y seguridad
+
+`GlobalExceptionHandler` centraliza las respuestas ante errores de validación, reglas de negocio y fallos inesperados. Sin embargo, no sustituye a Spring Security, porque no autentica usuarios ni determina sus permisos.
+
+La seguridad JWT y los roles `USER` y `ADMIN` continúan controlando el acceso a los endpoints. El manejador global se encarga de presentar los errores correspondientes de forma comprensible, sin revelar trazas ni detalles internos.
+
+### Resultado
+
+Las pruebas realizadas confirmaron respuestas controladas para campos inválidos, horarios duplicados y relaciones inexistentes. También se verificó que una solicitud rechazada por una relación inexistente no generó registros asociados al identificador utilizado en MySQL.
+
+El manejo genérico de errores HTTP 500 quedó implementado, pendiente de una prueba específica de funcionamiento.

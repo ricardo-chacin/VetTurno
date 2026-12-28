@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -24,7 +25,9 @@ public class VeterinarioController {
     }
 
     @PostMapping
-    public ResponseEntity<VeterinarioDTO> crearVeterinario(@RequestBody VeterinarioRequest request) {
+    public ResponseEntity<VeterinarioDTO> crearVeterinario(
+            @Valid @RequestBody VeterinarioRequest request) {
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(veterinarioService.crearVeterinario(request));
     }

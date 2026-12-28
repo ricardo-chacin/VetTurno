@@ -2,14 +2,17 @@ package com.ricardochacin.vetturno.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public record RegistroRequest(
 
         @NotBlank(message = "El correo es obligatorio")
         @Email(message = "El correo no tiene un formato válido")
+        @Size(max = 255, message = "El correo no puede tener más de 255 caracteres")
         String email,
 
         @NotBlank(message = "La contraseña es obligatoria")
+        @Size(min = 8, max = 255, message = "La contraseña debe tener entre 8 y 255 caracteres")
         String password
 
 ) {

@@ -182,3 +182,38 @@ después de reiniciar la aplicación.
 ![](docs/evidencias/get_citas_veterinario.png)
 
 ![](docs/evidencias/persistencia_cita_reinicio.png)
+
+## Parte 5 — Seguridad JWT y roles
+
+En esta etapa se implementó la autenticación de usuarios
+mediante JWT, el almacenamiento seguro de contraseñas
+con BCrypt y el control de acceso mediante los roles
+USER y ADMIN.
+
+### Evidencias
+
+**1. Contraseña protegida con BCrypt**
+
+![](docs/evidencias/parte5_hash_bcrypt.png)
+
+**2. Inicio de sesión con JWT**
+
+![](docs/evidencias/parte5_login_jwt.png)
+
+**3. Acceso denegado al rol USER (403 Forbidden)**
+
+![](docs/evidencias/parte5_user_403.png)
+
+**4. Registro autorizado con ADMIN (201 Created)**
+
+![](docs/evidencias/parte5_admin_201.png)
+
+### Resultado
+
+Se comprobó que el registro asigna automáticamente
+el rol USER, que las contraseñas se almacenan mediante
+BCrypt y que el login devuelve un JWT.
+
+También se verificó que USER recibe HTTP 403 al
+intentar registrar veterinarios, mientras que ADMIN
+puede completar la operación con HTTP 201.

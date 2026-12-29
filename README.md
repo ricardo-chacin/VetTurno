@@ -19,12 +19,50 @@ El proyecto está organizado en paquetes según sus responsabilidades: `model`, 
 
 ## Cómo ejecutar
 
-1. Tener instalado Java 17 y un servidor MySQL.
-2. Crear una base de datos llamada `vetturno`.
-3. Configurar las variables de entorno `DB_USER` y `DB_PASSWORD` con las credenciales locales de MySQL.
-4. Abrir el proyecto en IntelliJ IDEA.
-5. Ejecutar la clase `VetTurnoApplication` o utilizar el comando:
+### Requisitos previos
 
+- Java JDK 17.
+- MySQL instalado y en funcionamiento.
+- IntelliJ IDEA o una terminal compatible.
+- Maven Wrapper incluido en el proyecto.
+
+### Configuración
+
+1. Clonar el repositorio de VetTurno desde GitHub.
+2. Crear en MySQL una base de datos llamada `vetturno`.
+3. Configurar las siguientes variables de entorno:
+
+| Variable | Descripción |
+|---|---|
+| `DB_USER` | Usuario de MySQL con acceso a `vetturno`. |
+| `DB_PASSWORD` | Contraseña del usuario de MySQL. |
+| `JWT_SECRET` | Clave secreta utilizada para firmar y validar tokens JWT. |
+
+Las variables deben estar disponibles en el entorno desde el que se ejecuta la aplicación o Maven. No deben incluirse contraseñas ni claves reales en el repositorio.
+
+### Compilación y ejecución
+
+En Windows, abrir PowerShell desde la carpeta raíz del proyecto y ejecutar:
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+Si el proceso finaliza correctamente, Maven mostrará `BUILD SUCCESS` y generará el archivo JAR en `target`.
+
+Para iniciar la aplicación:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+También puede ejecutarse desde IntelliJ IDEA mediante la clase `VetTurnoApplication`, configurando previamente las variables de entorno.
+
+### Verificación
+
+Con VetTurno iniciado, abrir Swagger UI en el navegador y comprobar que se muestran los controladores de autenticación, propietarios, mascotas, veterinarios y citas.
+
+Las operaciones protegidas requieren un JWT válido, que puede obtenerse mediante el endpoint de login y utilizarse con el botón **Authorize** de Swagger.
 ```text
 .\mvnw.cmd spring-boot:run
 ```

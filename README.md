@@ -31,8 +31,17 @@ El proyecto está organizado en paquetes según sus responsabilidades: `model`, 
 
 ## Estado del proyecto
 
-En desarrollo. Se ha creado la estructura inicial y se ha comprobado el arranque de Spring Boot con conexión a MySQL.
+VetTurno cuenta con una API REST funcional para la gestión
+de propietarios, mascotas, veterinarios y citas.
 
+Se han implementado persistencia con MySQL, validaciones,
+manejo global de errores, autenticación JWT, control de
+acceso mediante roles USER y ADMIN y documentación
+interactiva con Swagger/OpenAPI.
+
+Las Partes 1 a 6 están desarrolladas y publicadas.
+La Parte 7 se encuentra en fase de documentación,
+verificación y preparación de la entrega final.
 
 ## Evidencias - Parte 1
 
@@ -253,3 +262,64 @@ La seguridad JWT y los roles `USER` y `ADMIN` continúan controlando el acceso a
 Las pruebas realizadas confirmaron respuestas controladas para campos inválidos, horarios duplicados y relaciones inexistentes. También se verificó que una solicitud rechazada por una relación inexistente no generó registros asociados al identificador utilizado en MySQL.
 
 El manejo genérico de errores HTTP 500 quedó implementado, pendiente de una prueba específica de funcionamiento.
+
+### Parte 7 - Documentación y pruebas con Swagger/OpenAPI
+
+Se integró Swagger/OpenAPI para documentar los endpoints
+de VetTurno y comprobar la autenticación JWT.
+
+**1. Swagger con autenticación JWT**
+
+Se configuró el esquema Bearer JWT y el botón Authorize.
+
+![](docs/evidencias/parte7_swagger_authorize.png)
+
+**2. Endpoints públicos de autenticación**
+
+Se verificó que registro y login aparecen sin candado
+en Swagger, manteniendo su acceso público.
+
+![](docs/evidencias/parte7_swagger_auth_publico.png)
+
+**3. Creación de veterinario con ADMIN**
+
+Se ejecutó POST /api/veterinarios con un JWT de ADMIN,
+obteniendo HTTP 201 Created.
+
+![](docs/evidencias/parte7_swagger_admin_201.png))
+
+## Endpoints y permisos
+
+| Método | Endpoint | Acceso |
+|---|---|---|
+| POST | `/api/auth/registro` | Público |
+| POST | `/api/auth/login` | Público |
+| GET | `/api/propietarios` | JWT válido |
+| POST | `/api/propietarios` | JWT válido |
+| GET | `/api/mascotas` | JWT válido |
+| POST | `/api/mascotas` | JWT válido |
+| GET | `/api/veterinarios` | JWT válido |
+| POST | `/api/veterinarios` | ADMIN |
+| GET | `/api/citas` | JWT válido |
+| POST | `/api/citas` | JWT válido |
+| GET | `/api/citas/veterinario/{veterinarioId}` | JWT válido |
+
+Los endpoints protegidos utilizan autenticación Bearer JWT.
+La creación de veterinarios está restringida al rol ADMIN.
+
+### Empaquetado con Maven
+
+Se ejecutó el comando `.\mvnw.cmd clean package`,
+obteniendo `BUILD SUCCESS` después de configurar
+las variables de entorno necesarias.
+
+**1. Compilación y empaquetado exitosos**
+
+![](docs/evidencias/parte7_maven_build_success.png)
+
+**2. Archivo JAR generado**
+
+Se verificó la creación del archivo
+`Vetturno-0.0.1-SNAPSHOT.jar` en la carpeta `target`.
+
+![](docs/evidencias/parte7_jar_generado.png)
